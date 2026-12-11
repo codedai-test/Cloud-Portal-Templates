@@ -59,7 +59,8 @@ export default async (req) => {
       const text = await res.text();
       throw new Error(`Database error (${res.status}): ${text.slice(0, 200)}`);
     }
-    return res.status === 204 ? null : res.json();
+    const body = await res.text();
+return body ? JSON.parse(body) : null;
   };
 
   try {
