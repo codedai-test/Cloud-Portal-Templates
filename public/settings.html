@@ -11,6 +11,28 @@
     <header class="bar"><a href="/">Back to chat</a><h1>Settings</h1></header>
     <p id="status" class="muted" role="status"></p>
 
+    <h2>Appearance</h2>
+    <section class="block">
+      <label>Theme</label>
+      <div class="theme-pills" role="group" aria-label="Theme">
+        <button type="button" class="tool-btn" data-theme-choice="auto">Match device</button>
+        <button type="button" class="tool-btn" data-theme-choice="light">☀️ Light</button>
+        <button type="button" class="tool-btn" data-theme-choice="dark">🌙 Dark</button>
+      </div>
+
+      <label for="bgInput" style="margin-top:0.5rem;">Chat background image</label>
+      <p class="muted">Optional photo behind your chat. Saved on this device only, with a soft wash over it so replies stay easy to read.</p>
+      <input id="bgInput" type="file" accept="image/*">
+      <div id="bgControls" hidden>
+        <div id="bgPreview" class="bg-preview"><span>Sample companion reply over your background.</span></div>
+        <div class="row" style="margin-top:0.6rem;">
+          <label for="bgOpacity" style="font-weight:500;">Readability wash</label>
+          <input id="bgOpacity" type="range" min="0.35" max="0.92" step="0.03" value="0.78" style="flex:1; min-width:120px;">
+          <button id="bgRemove" class="secondary" type="button">Remove background</button>
+        </div>
+      </div>
+    </section>
+
     <h2>Who your companion is</h2>
     <p class="muted">These three are read at the start of every message. Edit any of them and press its Save button. The change applies from your next message.</p>
     <p id="warn" class="error" hidden></p>
@@ -24,10 +46,19 @@
     <p id="memInfo" class="muted"></p>
     <div id="memList"></div>
 
-    <h2>Back up</h2>
-    <button id="export" class="primary" type="button">Download everything as one file</button>
-    <p class="muted">Model in use: <span id="model"></span>. To change it, edit OPENAI_MODEL in Netlify and trigger a deploy.</p>
-    <button id="signOut" class="link" type="button">Sign out</button>
+    <h2>Back up &amp; usage</h2>
+    <section class="block">
+      <div class="row">
+        <button id="export" class="primary" type="button">Download everything as one file</button>
+        <a class="link" href="https://platform.openai.com/usage" target="_blank" rel="noopener noreferrer">Check your spend &amp; usage on OpenAI →</a>
+      </div>
+      <p class="muted">Model in use: <strong id="model"></strong>. To change it, edit <code>OPENAI_MODEL</code> in Netlify and trigger a deploy.</p>
+      <div><button id="signOut" class="link" type="button">Sign out</button></div>
+    </section>
+
+    <footer class="page-footer">
+      <div class="brand-slot" data-codedai-brand data-prefix="Portal by"></div>
+    </footer>
   </div>
   <script src="lib.js"></script>
   <script src="settings.js"></script>

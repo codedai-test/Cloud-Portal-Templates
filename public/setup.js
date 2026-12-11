@@ -99,7 +99,7 @@
     row(!!soul, "Your companion's SOUL is saved", "Open Settings and add SOUL.md. Without it your companion has nothing to go on yet.", settings);
   } catch (e) { row(false, "Your files can be read", e.message); }
 
-  // 6. Test message
+  // 5. Test message
   const li = mk("li", "ok");
   li.append(mk("strong", null, "Send a test"));
   const result = mk("p", "muted", "Checks that your OpenAI key, billing and model name all work.");

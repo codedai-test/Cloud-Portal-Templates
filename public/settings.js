@@ -14,6 +14,63 @@
   const say = (m, bad) => { const s = $("status"); s.textContent = m; s.className = bad ? "error" : "muted"; };
   const fail = (e) => say(e.message === "signed-out" ? "You have been signed out. Open the chat page to sign in again." : e.message, true);
 
+  /* ---------- Appearance: theme & chat background ---------- */
+  const themeBtns = document.querySelectorAll("[data-theme-choice]");
+  function renderThemeChoice() {
+    const cur = getTheme();
+    themeBtns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.themeChoice === cur ? "true" : "false"));
+  }
+  themeBtns.forEach((b) => {
+    b.onclick = () => {
+      setTheme(b.dataset.themeChoice);
+      renderThemeChoice();
+    };
+  });
+  renderThemeChoice();
+
+  function renderBgControls() {
+    const bg = getChatBg();
+    const has = !!(bg && bg.dataUrl);
+    $("bgControls").hidden = !has;
+    if (has) {
+      const op = typeof bg.opacity === "number" ? bg.opacity : 0.78;
+      $("bgPreview").style.backgroundImage = `url("${bg.dataUrl}")`;
+      $("bgPreview").style.setProperty("--bg-overlay", String(op));
+      $("bgOpacity").value = String(op);
+    }
+  }
+  $("bgInput").onchange = async () => {
+    const file = $("bgInput").files[0];
+    if (!file) return;
+    try {
+      const dataUrl = await resizeImageFile(file, 1400, 0.78);
+      const cur = getChatBg();
+      const op = cur && typeof cur.opacity === "number" ? cur.opacity : 0.78;
+      if (!setChatBg({ dataUrl, opacity: op })) {
+        say("That image was too large for browser storage. Try a smaller photo.", true);
+        return;
+      }
+      renderBgControls();
+      say("Chat background saved on this device.");
+    } catch (e) {
+      fail(e);
+    }
+  };
+  $("bgOpacity").oninput = () => {
+    const bg = getChatBg();
+    if (!bg || !bg.dataUrl) return;
+    const op = parseFloat($("bgOpacity").value);
+    $("bgPreview").style.setProperty("--bg-overlay", String(op));
+    setChatBg({ dataUrl: bg.dataUrl, opacity: op });
+  };
+  $("bgRemove").onclick = () => {
+    setChatBg(null);
+    $("bgInput").value = "";
+    renderBgControls();
+    say("Chat background removed.");
+  };
+  renderBgControls();
+
   const CAP = 36000; // characters across the three core files (matches chat.mjs)
   const CORE = [
     { kind: "soul", label: "SOUL.md", help: "Who your companion is, ideally in their own voice." },

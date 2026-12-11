@@ -12,27 +12,39 @@
     <form id="authForm" class="card" autocomplete="on">
       <h1 id="authTitle">Sign in</h1>
       <p id="authHint" class="muted">Use your email and password. This portal is private to you.</p>
-      <label>Email <input id="email" type="email" autocomplete="email" required></label>
-      <label>Password <input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+      <label id="emailWrap">Email <input id="email" type="email" autocomplete="email" required></label>
+      <label id="passWrap"><span id="passLabel">Password</span> <input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
       <p id="authError" class="error" role="alert" hidden></p>
+      <p id="authInfo" class="success" role="status" hidden></p>
       <button id="authSubmit" class="primary" type="submit">Sign in</button>
-      <button id="authToggle" class="link" type="button">First time here? Create your account</button>
+      <div class="auth-links">
+        <button id="authToggle" class="link" type="button">First time here? Create your account</button>
+        <button id="forgotToggle" class="link" type="button">Forgot password?</button>
+      </div>
+      <div class="brand-slot" data-codedai-brand data-prefix="Portal by"></div>
     </form>
   </main>
 
   <div id="app" hidden>
     <aside id="side" aria-label="Conversations">
       <button id="newChat" class="primary" type="button">New chat</button>
+      <label class="carry-toggle" title="Include the last few messages from your previous chat when starting a new one">
+        <input id="carryToggle" type="checkbox">
+        <span>Carry last chat into new</span>
+      </label>
       <nav id="list"></nav>
       <footer>
         <a href="settings.html">Settings</a>
         <a href="setup.html">Setup check</a>
+        <button id="themeBtn" class="link" type="button">Dark mode</button>
         <button id="signOut" class="link" type="button">Sign out</button>
+        <div class="side-brand brand-slot left" data-codedai-brand></div>
       </footer>
     </aside>
     <div id="scrim"></div>
 
     <section id="chat">
+      <div id="chatBg" hidden></div>
       <header>
         <button id="menu" class="link" type="button" aria-label="Open conversations">Chats</button>
         <h2 id="title">New chat</h2>
@@ -43,9 +55,21 @@
       </header>
       <div id="log" aria-live="polite"></div>
       <p id="banner" class="error" role="alert" hidden></p>
+      <div id="imgPreviewBar" hidden>
+        <img id="imgPreviewThumb" alt="Attached photo preview">
+        <span class="muted" style="flex:1; font-size:0.88rem;">Photo attached</span>
+        <button id="imgRemove" class="link" type="button">Remove</button>
+      </div>
       <form id="composer">
-        <textarea id="input" rows="1" placeholder="Write a message" aria-label="Message"></textarea>
-        <button id="send" class="primary" type="submit">Send</button>
+        <div class="composer-tools">
+          <input id="photoInput" type="file" accept="image/*" hidden>
+          <button id="photoBtn" class="tool-btn" type="button" title="Attach a photo (or paste an image directly)">📷 Photo</button>
+          <button id="webBtn" class="tool-btn" type="button" aria-pressed="false" title="Search the web for this message">🌐 Web</button>
+        </div>
+        <div class="composer-row">
+          <textarea id="input" rows="1" placeholder="Write a message (or paste a photo)" aria-label="Message"></textarea>
+          <button id="send" class="primary" type="submit">Send</button>
+        </div>
       </form>
     </section>
   </div>
